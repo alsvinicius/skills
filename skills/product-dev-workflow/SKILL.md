@@ -1,6 +1,6 @@
 ---
 name: product-dev-workflow
-description: Guide product discovery, including brownfield analysis of an existing repository, into a business PRD, user journeys, technical definition, and an MVP-first implementation plan, then implement the minimum testable MVP through /mvp, reconcile artifacts after out-of-workflow changes through /reconcile, upgrade older projects after a skill update through /upgrade, set up a project harness and custom agents (validator, documenter, reviewer, executor), review code changes through /review-code, execute the full project through /execute, and run the whole flow without questions through /autopilot, saving each decision it takes in docs/autodecisions/. Use for creating or revising these artifacts, continuing the workflow, implementing planned MVP tasks, propagating requirement changes, reconciling artifacts with changes made outside the workflow, and upgrading projects built with an older version of this skill. Once a project uses this workflow, its AGENTS.md/CLAUDE.md requires every change to go through it unless the user explicitly opts out for that change. Unrelated coding in projects that do not use it does not require this workflow.
+description: Guide product discovery, including brownfield analysis of an existing repository, into a business PRD, user journeys, technical definition, and an MVP-first implementation plan, then implement the minimum testable MVP through /mvp, reconcile artifacts after out-of-workflow changes through /reconcile, upgrade older projects after a skill update through /upgrade, set up a project harness and custom agents (validator, documenter, reviewer, executor), review code changes through /review-code, execute the full project through /execute, run the whole flow without questions through /autopilot, saving each decision it takes in docs/autodecisions/, and show task progress in a local read-only project portal through /portal. Use for creating or revising these artifacts, continuing the workflow, implementing planned MVP tasks, propagating requirement changes, reconciling artifacts with changes made outside the workflow, and upgrading projects built with an older version of this skill. Once a project uses this workflow, its AGENTS.md/CLAUDE.md requires every change to go through it unless the user explicitly opts out for that change. Unrelated coding in projects that do not use it does not require this workflow.
 ---
 
 # Product Development Workflow
@@ -27,6 +27,7 @@ Slash names are routing conventions in user messages; this file does not registe
 | `/review-code` | [Code review](references/code-review.md) | A change, task, phase, branch, or diff; the harness policy when one exists | Findings with severities, and a review record in `docs/reviews/` |
 | `/execute` | [Full execution](references/full-execution.md) | Ready plan; harness recommended | The complete planned project, with all artifacts kept current |
 | `/autopilot` | [Autopilot](references/autonomous-mode.md) | An explicit instruction to turn it `on` or `off`, or to `status`/`review` it | Workflow state switch, and one file per decision in `docs/autodecisions/` |
+| `/portal` | [Project portal](references/portal.md) | A project with workflow state (it is also set up automatically when state is first created) | `docs/portal/` (local, read-only progress view) and the task status table in workflow state |
 
 Read the selected reference and its template, plus [shared documentation rules](references/documentation-and-repo-rules.md) and the [ADR rules](references/adr.md). For `/brownfield-discovery`, read the brownfield assessment template and the references/templates for PRD, journeys, technical definition, and planning. Load other steps when needed for prerequisites or changes.
 
@@ -74,6 +75,7 @@ For `/brownfield-discovery`, treat repository code and versioned documentation a
 - **Backwards compatibility:** projects built with an older version of this skill are brought forward with `/upgrade`, which is additive and driven by the [capability registry](references/capabilities.md). Any change to this skill that alters required project structure must add a registry entry. See [upgrade](references/upgrade.md).
 - **Harness and agents:** suggest a project harness to guide the development flow, and ask for approval. See [harness and agents](references/harness-and-agents.md).
 - **Code review:** every code task is reviewed by a dedicated read-only Reviewer agent (or the main agent when there is no harness) after validation. Findings carry severities, `blocker` and unwaived `major` findings stop a task from being done, and each review is saved in `docs/reviews/`. See [code review](references/code-review.md).
+- **Project portal:** every project gets a local, read-only web portal (`docs/portal/`) that shows tasks by phase and status, the current step, records, and artifacts. The skill installs it when workflow state is first created and keeps the **task status table** in workflow state current whenever a task changes status. The portal reads the artifacts and stores nothing. See [project portal](references/portal.md).
 - **Autopilot:** if the user explicitly asks for the whole flow to run without questions, decide instead of asking and save each decision as its own file in `docs/autodecisions/`. The user can turn it on and off at any time, and the `Autopilot` field in workflow state is the switch. See [autopilot](references/autonomous-mode.md).
 
 ## Language and document size
@@ -91,7 +93,7 @@ Statuses: `draft` for incomplete/provisional content; `ready` when completion cr
 
 Use stable IDs: `REQ-001` for requirements, `JRN-001` for journeys, `DEC-001` for technical decisions, `TASK-001` for tasks, and `COST-001` for cost-model lines. Preserve existing IDs, never reuse removed IDs, and mark removed items retired. Link journeys to requirements, decisions to requirements/journeys, and tasks to sources and dependencies. Attach business rules and acceptance criteria to their owning items.
 
-Maintain workflow state using [the template](assets/templates/workflow-state.md): actual artifact paths (including ADR, Diátaxis, prototype, harness, autodecisions, and review indexes), revisions, readiness, blockers, deferred technical preferences, and downstream updates. At handoff summarize outputs, remaining decisions, and the next usable step.
+Maintain workflow state using [the template](assets/templates/workflow-state.md): actual artifact paths (including ADR, Diátaxis, prototype, harness, portal, autodecisions, and review indexes), the task status table, revisions, readiness, blockers, deferred technical preferences, and downstream updates. At handoff summarize outputs, remaining decisions, and the next usable step.
 
 ## Recommend the next step
 
@@ -115,7 +117,7 @@ For `/mvp`, build only the minimum needed to test the product (see [MVP implemen
 
 ## Checkpoint and resume across sessions
 
-Once a project destination is established, initialize workflow state at the start of discovery, even in an empty folder. Create the selected artifact as a draft as soon as there is meaningful content. Keep project state in that project, never in the skill installation directory. Respect an explicit conversation-only request; explain that unsaved answers cannot be recovered by a new session.
+Once a project destination is established, initialize workflow state at the start of discovery, even in an empty folder. Create the selected artifact as a draft as soon as there is meaningful content. Keep project state in that project, never in the skill installation directory. Install the [project portal](references/portal.md) at the same moment (files only; start the server only when the user asks to see it). Respect an explicit conversation-only request; explain that unsaved answers cannot be recovered by a new session.
 
 After each meaningful interview answer batch, scope change, or decision, persist the confirmed information before asking the next batch or ending the turn. Also checkpoint before a planned pause or handoff. Do not wait for an artifact to be complete. Save concise facts and decisions, not whole transcripts, credentials, or unnecessary sensitive information.
 

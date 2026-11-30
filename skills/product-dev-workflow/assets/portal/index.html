@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product workflow portal</title>
+  <link rel="stylesheet" href="/instrument-tokens.css">
+  <link rel="stylesheet" href="/instrument-components.css">
+  <link rel="stylesheet" href="/portal.css">
+</head>
+<body class="instrument-design" data-theme="chalk">
+  <a class="skip" href="#tasks" data-i18n="skip">Skip to tasks</a>
+  <main class="shell id-frame">
+    <header class="top">
+      <div class="top__name">
+        <p class="id-metadata" id="folder">—</p>
+        <h1 id="project">Product workflow portal</h1>
+      </div>
+      <div class="top__tools">
+        <div class="themes" role="group" aria-label="Theme" id="themes"></div>
+        <span class="id-metadata live" id="live" role="status">…</span>
+      </div>
+    </header>
+
+    <section class="gauge id-readout" aria-labelledby="gauge-title">
+      <div class="gauge__count">
+        <h2 id="gauge-title" class="id-metadata" data-i18n="progress">Progress</h2>
+        <p class="gauge__big"><span id="done">0</span><span class="gauge__of">/<span id="total">0</span></span></p>
+        <p class="id-metadata" id="gauge-note">—</p>
+      </div>
+      <div class="gauge__scale">
+        <div class="scale" id="scale" aria-label="Task scale"></div>
+        <ul class="legend id-metadata" id="legend"></ul>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="work" id="tasks" aria-labelledby="tasks-title" tabindex="-1">
+        <div class="work__bar id-module">
+          <h2 id="tasks-title" data-i18n="tasks">Tasks</h2>
+          <div class="filters" role="group" aria-label="Filter by status" id="filters"></div>
+          <label class="search">
+            <span class="id-metadata" data-i18n="search">Search</span>
+            <input class="id-field" type="search" id="q" autocomplete="off">
+          </label>
+        </div>
+        <div id="phases"></div>
+      </section>
+
+      <aside class="side" aria-label="Context">
+        <section class="id-module" aria-labelledby="pos-title">
+          <h2 id="pos-title" data-i18n="position">Where we are</h2>
+          <dl class="facts" id="facts"></dl>
+        </section>
+        <section class="id-module" id="warn-box" aria-labelledby="warn-title" hidden>
+          <h2 id="warn-title" data-i18n="attention">Needs attention</h2>
+          <ul class="warns" id="warns"></ul>
+        </section>
+        <section class="id-module" aria-labelledby="pulse-title">
+          <h2 id="pulse-title" data-i18n="records">Records</h2>
+          <dl class="pulse" id="pulse"></dl>
+        </section>
+        <section class="id-module" id="art-box" aria-labelledby="art-title" hidden>
+          <h2 id="art-title" data-i18n="artifacts">Artifacts</h2>
+          <ul class="arts" id="arts"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="detail" aria-labelledby="d-title">
+    <article class="id-frame detail">
+      <header class="detail__head">
+        <div>
+          <p class="id-metadata" id="d-meta">—</p>
+          <h2 id="d-title">—</h2>
+        </div>
+        <button class="id-key" id="d-close" type="button" data-i18n="close">Close</button>
+      </header>
+      <p class="badge" id="d-status"></p>
+      <div class="id-well" id="d-evidence-box" hidden>
+        <h3 class="id-metadata" data-i18n="evidence">Evidence</h3>
+        <p id="d-evidence"></p>
+      </div>
+      <dl class="detail__fields" id="d-fields"></dl>
+    </article>
+  </dialog>
+
+  <script src="/portal.js"></script>
+</body>
+</html>

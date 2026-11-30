@@ -19,3 +19,7 @@ The available Git history begins with the product workflow skill and contains th
 3. Update this page and `README.md` if the licence scope changes.
 
 The repository owner confirmed the rights to license the in-tree content under MIT.
+
+## Copied interface styles
+
+`skills/product-dev-workflow/assets/portal/instrument-tokens.css` and `instrument-components.css` are unchanged copies of shared tokens and constructions from the author's local `instrument-design` skill, which ships no licence file. The repository owner confirmed on 2026-11-30 that they may be distributed under MIT with the rest of the repository.

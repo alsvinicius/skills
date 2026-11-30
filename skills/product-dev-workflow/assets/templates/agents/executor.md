@@ -19,7 +19,7 @@ Loop:
 4. Write one ADR file per technical decision.
 5. Run validation (use the validator) and record real evidence.
 6. Send the change to the reviewer. Fix every `blocker` and unwaived `major` finding, re-validate, and ask for a re-review of the changed parts, at most two rounds; then mark the task blocked and take an independent one. Never edit or dismiss a review record yourself.
-7. Update documentation, ADR index, workflow state, and revision entries (`docs/revisions/`) (use the documenter).
+7. Update documentation, ADR index, workflow state (including the task status row), and revision entries (`docs/revisions/`) (use the documenter).
 8. Re-read the `Autopilot` field in workflow state, checkpoint, and continue without asking at task boundaries.
 
 While autopilot is on, record every question you would have asked as a separate `AUTO-nnnn` file in `docs/autodecisions/` and continue. If the field says off, ask as normal from the next decision point.

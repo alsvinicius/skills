@@ -12,7 +12,7 @@ Before coding, derive the **testable slice** from the plan and confirm it is the
 
 1. State the core hypothesis or journey to test, with the `REQ`/`JRN` IDs that carry it.
 2. Select only the tasks (or the subset of a task) without which that journey cannot be run end to end by a tester. Include essential security, data integrity, and deployment-to-test-environment needs only if the test cannot happen safely without them.
-3. For every other planned Phase 1 task, mark it `deferred-from-mvp` in workflow state with the reason. Do not implement it. Later work belongs to `/execute` or a later phase.
+3. For every other planned Phase 1 task, mark it `deferred-from-mvp` in workflow state with the reason, and set its task status row to `deferred`. Do not implement it. Later work belongs to `/execute` or a later phase.
 4. Record the slice as the MVP test boundary in workflow state (included task IDs, excluded task IDs, how the product will be tested). If the plan's Phase 1 is larger than this minimum, say so, keep the plan's IDs unchanged, and ask the user to confirm the smaller boundary (in [autopilot](autonomous-mode.md), decide and record it).
 
 Reject scope creep during the loop: no extra features, polish, abstractions for future needs, admin tooling, or optimisation unless the test cannot run without it. A shortcut that does not compromise the test (hard-coded config, manual step, stubbed non-core integration) is preferred, as long as it is recorded and does not touch security or data integrity.
@@ -44,6 +44,7 @@ Keep `Current step` as `/mvp` and record:
 
 - active TASK ID and subtask, or the next task selection;
 - the MVP test boundary (included, `deferred-from-mvp`, how it will be tested);
+- the task status table (active task `in-progress`, completed tasks `done` with one-line evidence, blocked or partial tasks with the reason; the [portal](portal.md) reads it);
 - completed task IDs with concise completion evidence and changed paths;
 - validation commands and outcomes, including failures or skips;
 - blocked task IDs, reason, required decision/input, and independent work remaining;

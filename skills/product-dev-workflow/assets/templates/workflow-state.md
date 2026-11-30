@@ -38,6 +38,13 @@
 | Implementation plan | [link] | [revision] | draft | [sources] | [questions or none] |
 | MVP implementation | [repository paths / task IDs] | [code revision or commit if known] | not-started | [plan revision] | [blockers or none] |
 
+## Task status
+Read by the project portal ([portal](../../references/portal.md)); keep it current in the step that changes a task. Status: `todo`, `in-progress`, `partial`, `blocked`, `deferred`, `skipped`, `retired`, `done`. Titles come from the plan.
+
+| Task | Title | Status | Evidence |
+|---|---|---|---|
+| [TASK-NNN] | [title as in the plan] | [todo] | [one-line validation record, or the reason for blocked/partial/skipped] |
+
 ## Capabilities applied
 Compared against [the registry](../../references/capabilities.md); maintained by `/upgrade`.
 
@@ -57,6 +64,7 @@ Compared against [the registry](../../references/capabilities.md); maintained by
 | Code review policy and records | [docs/harness/code-review.md, docs/reviews/README.md, or n/a] | [not adopted / created] |
 | Diagrams (single draw.io file) | [docs/diagrams/architecture.drawio and README.md, or n/a] | [tool available / install suggested / fallback chosen / created] |
 | AGENTS.md / CLAUDE.md workflow rule | [paths] | [present / repaired / missing / user opted out, with source] |
+| Project portal | [docs/portal/README.md and the portal version, or n/a] | [created / refreshed / declined] |
 | Revisions index | [docs/revisions/README.md] | [current vN] |
 | Autodecisions index | [docs/autodecisions/README.md or n/a] | [autopilot off / on] |
 

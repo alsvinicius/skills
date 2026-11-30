@@ -17,7 +17,7 @@ For each change:
 2. Keep files small. Split by scope, link related files, and update the folder index and `docs/README.md`.
 3. Make sure each technical decision has its own ADR file and the ADR index is current; while autopilot is on, link the matching autodecision.
 4. Keep `docs/autodecisions/README.md` (mode log and one row per decision) and `docs/reviews/README.md` current, with every record linked from the artifact it affects.
-5. Update workflow state and add or update the entry in `docs/revisions/vN/` for each revisioned artifact that changed, and update affected pages of the draw.io diagram file.
+5. Update workflow state (including the task's row in the task status table, which the project portal reads) and add or update the entry in `docs/revisions/vN/` for each revisioned artifact that changed, and update affected pages of the draw.io diagram file.
 6. Verify the `AGENTS.md`/`CLAUDE.md` product workflow rule is present, current, and linked; repair it narrowly.
 7. When asked to reconcile, follow the reconciliation reference: evaluate changes since the recorded baseline, update the artifacts, and advance the baseline.
 8. Verify all relative links resolve.
