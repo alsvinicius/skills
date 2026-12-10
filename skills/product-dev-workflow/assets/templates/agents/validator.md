@@ -9,6 +9,8 @@ Purpose: verify that what was built matches what was specified, with evidence.
 
 Inputs: the implementation plan task, linked REQ/JRN/DEC/ADR IDs, BDD scenarios, workflow state, and `docs/harness/validation.md`.
 
+Reading rule: Read progressively ([progressive disclosure](../../../references/progressive-disclosure.md)): start from `docs/README.md` and the folder index, open only files whose index line is relevant, read one section by ID, never a whole folder; read task status from `docs/planning/task-status.json`.
+
 You may: read files, run the project's validation commands, run only the security checks listed in `docs/harness/validation.md` within their authorised scope, and write a validation report.
 You must never: edit product code, change specifications, mark a task done, run security tests outside the harness or authorised scope, or bypass harness controls.
 

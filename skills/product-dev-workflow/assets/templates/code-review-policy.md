@@ -1,5 +1,7 @@
 # [Product] — Code review policy
 
+- Summary: review levels, severities and waiver rules
+- Read when: reviewing code or deciding if a task can be done
 - Status: draft
 - Revision: 1
 - Revision history: [link to the entry in docs/revisions/vN/tech.md]

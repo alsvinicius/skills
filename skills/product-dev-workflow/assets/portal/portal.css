@@ -72,17 +72,11 @@
 .empty { padding: 24px; text-align: center; color: var(--id-ink-secondary); }
 
 .facts { display: grid; gap: 12px; }
-.facts dt, .pulse dt, .detail__fields dt { font: 12px var(--id-font-mono); letter-spacing: 0.035em; color: var(--id-ink-secondary); text-transform: uppercase; }
+.facts dt, .detail__fields dt { font: 12px var(--id-font-mono); letter-spacing: 0.035em; color: var(--id-ink-secondary); text-transform: uppercase; }
 .facts dd, .detail__fields dd { overflow-wrap: anywhere; white-space: pre-line; }
-.pulse { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.pulse div { background: var(--id-readout); color: var(--id-ink-on-readout); border-radius: var(--id-radius-module); padding: 10px 12px; box-shadow: var(--id-shadow-inset); }
-.pulse dt { color: var(--id-ink-readout-muted); }
-.pulse dd { font: 700 24px var(--id-font-mono); }
 .warns { display: grid; gap: 10px; }
 .warns li { padding-left: 12px; border-left: 4px solid var(--id-signal); overflow-wrap: anywhere; }
 .warns .id-metadata { display: block; }
-.arts { display: grid; gap: 8px; }
-.arts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline; overflow-wrap: anywhere; }
 
 dialog { padding: 0; border: 0; background: transparent; max-width: min(720px, calc(100vw - 32px)); width: 100%; color: var(--id-ink-on-body); }
 dialog::backdrop { background: rgb(10 12 12 / 62%); }
@@ -102,3 +96,11 @@ dialog::backdrop { background: rgb(10 12 12 / 62%); }
   .row__id { grid-column: 1 / -1; }
   .instrument-design h1 { font-size: 24px; }
 }
+
+.loader { display: grid; gap: 12px; padding: 24px; }
+.loader code { overflow-wrap: anywhere; }
+.loader[hidden] { display: none; }
+.drop { border: 2px dashed var(--id-ink-secondary); border-radius: var(--id-radius-module); padding: 16px; }
+.drop[data-over="true"] { border-color: var(--id-signal); }
+.doclinks { display: grid; gap: 8px; }
+.doclinks a { color: inherit; overflow-wrap: anywhere; }

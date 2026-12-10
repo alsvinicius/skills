@@ -29,8 +29,9 @@ Reconciliation records what is true now. It does not approve, redo, or undo the 
    - Diátaxis docs, diagrams, harness validation commands, and indexes: correct what the change made inaccurate; create only content supported by confirmed behaviour.
    - `AGENTS.md`/`CLAUDE.md`: ensure the [product workflow rule](documentation-and-repo-rules.md#product-workflow-guidance-in-agentsmd-and-claudemd) is present and its links are valid.
 6. **Record the round** in `docs/revisions/vN/{product,tech}.md` with motivation "reconciliation of out-of-workflow changes" and the baseline and head revisions, per [project revisions](revisions.md). Bump each changed artifact's `Revision` and index line. Several related changes share one round.
-7. **Update workflow state:** correct the task status table where the repository shows a task's status changed, set `Last reconciled revision` to the head that was evaluated, record items still `needs-review` with affected IDs and the decision required, and set the next action.
-8. **Report** the change set size, what each artifact gained, retired, or changed, what was left open and why, and the recommended next step.
+7. **Run the disclosure checks:** add folder index lines and headers for files created outside the workflow, and drop lines for files removed ([progressive disclosure](progressive-disclosure.md)).
+8. **Update workflow state:** correct `docs/planning/task-status.json` where the repository shows a task's status changed, set `Last reconciled revision` to the head that was evaluated, record items still `needs-review` with affected IDs and the decision required, and set the next action.
+9. **Report** the change set size, what each artifact gained, retired, or changed, what was left open and why, and the recommended next step.
 
 ## Boundaries
 

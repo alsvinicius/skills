@@ -1,5 +1,7 @@
 # [Product] — Domain model (DDD)
 
+- Summary: subdomains, ubiquitous language and bounded contexts
+- Read when: naming things, or deciding where behaviour belongs
 - Status: draft
 - Revision: 1
 - Revision history: [link to the entry in docs/revisions/vN/product.md]

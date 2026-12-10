@@ -20,6 +20,7 @@ docs/
 
 Rules:
 
+- Every artifact folder (not only the Diátaxis axes) has an index at its root: `README.md`, built from the [folder index template](../assets/templates/folder-index.md), listing every file with a summary and a `Read when` hint, and every file starts with `Summary` and `Read when`. Keep them current in the step that changes a file; see [progressive disclosure](progressive-disclosure.md).
 - One folder per axis, each with an index `README.md`. Create all four axis folders and indexes during discovery/initialisation so the structure is stable.
 - One file per point addressed. Never put several tutorials, tasks, reference subjects, or explanations in one file. Keep each file focused on one reader need; split by scope and link related files.
 - Do not fabricate content to fill an axis. An axis whose index says "no content yet, planned: ..." is correct until confirmed behaviour or decisions support real documents. Do not create empty guide files.
@@ -27,7 +28,7 @@ Rules:
 
 When creating, improving, or reviewing Diátaxis documentation, follow the [Diátaxis guide](diataxis.md) bundled with this skill. Use its compass to select the documentation type, keep each document focused on one need, and follow the type-specific guidance. State the chosen type and why when presenting documentation work.
 
-Product-development records (PRDs, journeys, technical definitions, implementation plans, workflow state, brownfield assessments, ADRs, autodecisions in `docs/autodecisions/`, review records in `docs/reviews/`, prototypes, the project portal in `docs/portal/`) are not tutorials, how-to guides, reference, or explanations. Keep them in their own locations (for example `docs/product/`, `docs/engineering/`, `docs/planning/`, `docs/adr/`) and link them from `docs/README.md`, clearly distinguished from `docs/diataxis/`. Do not move, duplicate, or classify them as Diátaxis content. User-facing Diátaxis content that restates their facts links to the authoritative record instead of copying it.
+Product-development records (PRDs, journeys, technical definitions, implementation plans, `task-status.json`, workflow state, brownfield assessments, ADRs, autodecisions in `docs/autodecisions/`, review records in `docs/reviews/`, prototypes, the project portal in `docs/portal/`) are not tutorials, how-to guides, reference, or explanations. Keep them in their own locations (for example `docs/product/`, `docs/engineering/`, `docs/planning/`, `docs/adr/`) and link them from `docs/README.md`, clearly distinguished from `docs/diataxis/`. Do not move, duplicate, or classify them as Diátaxis content. User-facing Diátaxis content that restates their facts links to the authoritative record instead of copying it.
 
 PRDs and journeys primarily contain business reference and explanation; technical definitions contain engineering reference and links to ADRs; plans contain execution specifications and prioritisation rationale.
 

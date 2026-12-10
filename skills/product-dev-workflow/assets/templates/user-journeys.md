@@ -1,5 +1,7 @@
 # [Product] — User journeys
 
+- Summary: the journeys (JRN-IDs) that satisfy the requirements, with scenarios
+- Read when: changing behaviour a user sees, or writing acceptance scenarios
 - Status: draft
 - Revision: 1
 - Revision history: [link to the entry in docs/revisions/vN/product.md]

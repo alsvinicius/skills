@@ -1,5 +1,7 @@
 # [Product] — Brownfield assessment
 
+- Summary: observed facts, inferences and open questions about the existing product
+- Read when: starting from an existing repository
 - Status: draft
 - Revision: 1
 - Revision history: [link to the entry in docs/revisions/vN/product.md]

@@ -34,7 +34,9 @@ These make the skill's [completion check](../SKILL.md#completion-check) determin
 | Check | Passes when |
 |---|---|
 | Links | Every relative link in `docs/`, `AGENTS.md`, `CLAUDE.md`, and `README.md` resolves |
-| Indexes | Every folder named in this skill's layout has an index that lists each file in it, and the Diátaxis axis indexes exist |
+| Indexes | Every folder named in this skill's layout has a `README.md` index that lists each file and subfolder in it, links nothing missing, and the Diátaxis axis indexes exist |
+| File headers | Every non-index artifact carries `Summary` and `Read when` in its first lines |
+| Task status | `docs/planning/task-status.json` is valid, has a legal status per task, evidence for `done`, and the same task IDs as the plan ([check script](../assets/scripts/check-artifacts.py)) |
 | IDs | `REQ`, `JRN`, `DEC`, `TASK`, `COST`, `STY` IDs are unique, well-formed, never reused, and every referenced ID exists or is marked retired |
 | Traceability | Each `JRN` links to at least one `REQ`, each `DEC` to its ADR, and each `TASK` to source IDs and dependencies without cycles |
 | Artifact headers | Each artifact has status, revision, sources, and a `Revision history` link; status is one of `draft`, `ready`, `needs-review` |
@@ -44,6 +46,8 @@ These make the skill's [completion check](../SKILL.md#completion-check) determin
 | Open threads | A `ready` artifact has no unowned TBD |
 | Autodecisions | Every `AUTO-nnnn` file is listed in `docs/autodecisions/README.md`, has a status, and links the IDs it affects; each `active` decision still carries its `needs-review` marker |
 | Reviews | Every `CRV-nnnn` file is listed in `docs/reviews/README.md`; a task marked done has a review record with no open `blocker` or unwaived `major` finding |
+
+The bundled [check script](../assets/scripts/check-artifacts.py) covers the Indexes, File headers, Task status and File size rows (`python3 check-artifacts.py --root . --max-lines N`); copy it into the project and call it from the single entry point rather than rewriting it.
 
 Keep these checks structural. They never judge whether content is correct or complete; that stays with the Validator agent and the user.
 

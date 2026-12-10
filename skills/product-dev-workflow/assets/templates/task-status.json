@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "updated": "[YYYY-MM-DD]",
+  "project": {
+    "name": "[product name]",
+    "language": "[en | pt-BR]",
+    "currentStep": "[from workflow state]",
+    "nextAction": "[from workflow state]",
+    "autopilot": "[off | on]"
+  },
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "title": "[title as in the plan]",
+      "phase": "[Phase 1 — name]",
+      "status": "todo",
+      "evidence": "",
+      "dependsOn": [],
+      "plan": "[path of the file that defines the task, relative to this JSON file, with #anchor]",
+      "updated": "[YYYY-MM-DD]"
+    }
+  ]
+}

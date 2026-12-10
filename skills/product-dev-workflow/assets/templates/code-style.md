@@ -1,5 +1,7 @@
 # [Product / subproject] — Code style baseline
 
+- Summary: per-language style rules (STY-IDs) and the tooling that enforces them
+- Read when: writing or reviewing code
 - Status: draft
 - Revision: 1
 - Revision history: [link to the entry in docs/revisions/vN/tech.md]

@@ -1,5 +1,7 @@
 # v1 — Product revisions
 
+- Summary: what changed in the product artifacts in this round, and why
+- Read when: tracing why a product artifact changed
 - Date: [date]
 - Index: [link to docs/revisions/README.md]
 - Related tech revisions: [link to tech.md for this version, or none]

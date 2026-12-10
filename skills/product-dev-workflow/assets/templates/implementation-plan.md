@@ -1,5 +1,7 @@
 # [Product] — Implementation plan
 
+- Summary: phases and TASK-IDs with sources, dependencies, DoD and validation
+- Read when: picking, scoping or sequencing a task
 - Status: draft
 - Revision: 1
 - Revision history: [link to the entry in docs/revisions/vN/tech.md]

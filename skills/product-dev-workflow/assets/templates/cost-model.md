@@ -1,5 +1,7 @@
 # [Product] — Cost model
 
+- Summary: COST-ID lines with units, sources and confidence
+- Read when: checking or changing a cost assumption
 - Status: draft
 - Revision: 1
 - Revision history: [link to the entry in docs/revisions/vN/tech.md]

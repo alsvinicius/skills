@@ -1,5 +1,7 @@
 # [Product] — PRD
 
+- Summary: what the product is for: vision, users, scope and REQ-IDs, at business level
+- Read when: deciding scope, or tracing a REQ
 - Status: draft
 - Revision: 1
 - Revision history: [link to the entry in docs/revisions/vN/product.md]

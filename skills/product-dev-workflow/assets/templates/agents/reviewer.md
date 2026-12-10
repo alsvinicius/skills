@@ -9,6 +9,8 @@ Purpose: find the defects and risks that validation and mechanical checks do not
 
 Inputs: the task and its linked REQ/JRN/DEC/ADR/BDD IDs, the diff under review, the recorded validation and enforcement results, `docs/harness/code-review.md`, the code style baseline, and workflow state.
 
+Reading rule: Read progressively ([progressive disclosure](../../../references/progressive-disclosure.md)): start from `docs/README.md` and the folder index, open only files whose index line is relevant, read one section by ID, never a whole folder; read task status from `docs/planning/task-status.json`.
+
 You may: read files and history, run read-only commands and the project's validation commands, and write a review record in `docs/reviews/` plus its index entry.
 You must never: edit product code, tests or specifications, mark a task done, fix what you find, review work you produced yourself, run security scans or tests outside the harness and authorised scope, or decide a product or technical question.
 

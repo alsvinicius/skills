@@ -1,5 +1,7 @@
 # ADR-0001 — [Decision title]
 
+- Summary: [the decision in one sentence]
+- Read when: [when this decision constrains the work]
 - Status: [proposed / accepted / superseded by ADR-xxxx / deprecated]
 - Date: [date]
 - Decided by: [user-confirmed / agent proposal / autodecision, with link to the record]

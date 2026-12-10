@@ -1,5 +1,7 @@
 # [Product] — Technical definition
 
+- Summary: architecture, stack, constraints and DEC-IDs, each decision linked to its ADR
+- Read when: choosing or changing a technical approach
 - Status: draft
 - Revision: 1
 - Revision history: [link to the entry in docs/revisions/vN/tech.md]

@@ -1,46 +1,45 @@
 "use strict";
-// Product workflow portal client. Read-only: renders /api/state, polls for changes.
+// Product workflow portal. Static and read-only: renders task-status.json in the browser.
+// No server of its own: it fetches the JSON next to the plan, or reads a file the user chooses.
 
 const I18N = {
   en: {
     skip: "Skip to tasks", progress: "Progress", tasks: "Tasks", search: "Search", position: "Where we are",
-    attention: "Needs attention", records: "Records", artifacts: "Artifacts", close: "Close", evidence: "Evidence",
-    all: "All", of: "of", tasksWord: "tasks", noTasks: "No tasks found in docs/planning. Create the implementation plan first.",
-    noMatch: "No task matches the filter.", live: "live", stale: "disconnected, retrying",
-    noState: "No workflow state file found. The portal only shows the plan until the workflow records its state.",
-    step: "Step", activity: "Activity", next: "Next action", recommended: "Recommended next step", lastAction: "Last action",
-    scope: "Scope", autopilot: "Autopilot", updated: "Updated", baseline: "Reconciled baseline", testing: "Testing approach", review: "Code review",
+    attention: "Needs attention", docs: "Documentation", close: "Close", evidence: "Evidence",
+    all: "All", of: "of", noTasks: "task-status.json has no tasks yet. Create the implementation plan first.",
+    noMatch: "No task matches the filter.", live: "live", stale: "file unreadable, retrying",
+    step: "Step", next: "Next action", autopilot: "Autopilot", updated: "Updated",
     status: { done: "done", "in-progress": "in progress", partial: "partial", blocked: "blocked", deferred: "deferred", skipped: "skipped", retired: "retired", todo: "to do", unknown: "no status" },
-    pulse: { adr: "ADRs", reviews: "Reviews", autodecisions: "Autodecisions", revisionRounds: "Revision rounds" },
-    fields: { description: "Description", sources: "Sources", dependencies: "Dependencies", ready: "Definition of Ready", bdd: "BDD scenarios", validation: "Validation", stop: "Stop condition", done: "Definition of Done", expected: "Expected results", docs: "Affected documentation" },
-    file: "Defined in", statusFrom: "Status read from",
-    srcNames: { "workflow-state": "workflow state", plan: "the plan", none: "nowhere" },
+    plan: "Defined in", dependsOn: "Depends on", docIndex: "Documentation map", planIndex: "Planning index",
+    loadTitle: "Open the task status file", loadDrop: "Choose or drop task-status.json here",
+    loadServe: "Or serve the docs folder with any static server (for example python3 -m http.server --directory docs) and open /portal/.",
+    loadWhy: "The browser blocked reading the file automatically. This happens when the page is opened straight from disk, or when the file is missing. It looked for:",
+    fromFile: "loaded from a chosen file (no auto-refresh)",
     w: {
-      noTable: "No task has a recorded status. Add the task status table to the workflow state (run /upgrade, capability C22).",
-      titleDrift: (w) => `${w.task}: title differs between the plan ("${w.plan}") and the workflow state ("${w.state}").`,
-      stateOnly: (w) => `${w.task} appears in the workflow state but not in the plan.`,
-      noStatus: (n) => `${n} task(s) have no recorded status.`,
+      badStatus: (w) => `${w.id}: unknown status "${w.value}".`,
+      badDep: (w) => `${w.id}: depends on ${w.dep}, which is not in the file.`,
+      noEvidence: (w) => `${w.id}: marked done without evidence.`,
+      badFile: "The file is not a valid task-status.json (schema 1).",
     },
     unitDone: "completed", unitOpen: "open",
   },
   pt: {
     skip: "Ir para as tarefas", progress: "Progresso", tasks: "Tarefas", search: "Buscar", position: "Onde estamos",
-    attention: "Pede atenção", records: "Registros", artifacts: "Artefatos", close: "Fechar", evidence: "Evidência",
-    all: "Todas", of: "de", tasksWord: "tarefas", noTasks: "Nenhuma tarefa encontrada em docs/planning. Crie o plano de implementação primeiro.",
-    noMatch: "Nenhuma tarefa corresponde ao filtro.", live: "ao vivo", stale: "desconectado, tentando de novo",
-    noState: "Arquivo de estado do workflow não encontrado. O portal mostra só o plano até o workflow registrar o estado.",
-    step: "Etapa", activity: "Atividade", next: "Próxima ação", recommended: "Próximo passo recomendado", lastAction: "Última ação",
-    scope: "Escopo", autopilot: "Autopilot", updated: "Atualizado", baseline: "Baseline reconciliado", testing: "Abordagem de testes", review: "Code review",
+    attention: "Pede atenção", docs: "Documentação", close: "Fechar", evidence: "Evidência",
+    all: "Todas", of: "de", noTasks: "task-status.json ainda não tem tarefas. Crie o plano de implementação primeiro.",
+    noMatch: "Nenhuma tarefa corresponde ao filtro.", live: "ao vivo", stale: "arquivo ilegível, tentando de novo",
+    step: "Etapa", next: "Próxima ação", autopilot: "Autopilot", updated: "Atualizado",
     status: { done: "concluída", "in-progress": "em andamento", partial: "parcial", blocked: "bloqueada", deferred: "adiada", skipped: "pulada", retired: "retirada", todo: "a fazer", unknown: "sem estado" },
-    pulse: { adr: "ADRs", reviews: "Revisões", autodecisions: "Autodecisões", revisionRounds: "Rodadas de revisão" },
-    fields: { description: "Descrição", sources: "Fontes", dependencies: "Dependências", ready: "Definition of Ready", bdd: "Cenários BDD", validation: "Validação", stop: "Parar e reportar se", done: "Definition of Done", expected: "Resultados esperados", docs: "Documentação afetada" },
-    file: "Definida em", statusFrom: "Estado lido de",
-    srcNames: { "workflow-state": "estado do workflow", plan: "plano", none: "lugar nenhum" },
+    plan: "Definida em", dependsOn: "Depende de", docIndex: "Mapa da documentação", planIndex: "Índice do planejamento",
+    loadTitle: "Abra o arquivo de estado das tarefas", loadDrop: "Escolha ou solte o task-status.json aqui",
+    loadServe: "Ou sirva a pasta docs com qualquer servidor estático (por exemplo python3 -m http.server --directory docs) e abra /portal/.",
+    loadWhy: "O navegador bloqueou a leitura automática do arquivo. Isso acontece ao abrir a página direto do disco, ou quando o arquivo não existe. Procurei por:",
+    fromFile: "carregado de um arquivo escolhido (sem atualização automática)",
     w: {
-      noTable: "Nenhuma tarefa tem estado registrado. Adicione a tabela de estado das tarefas ao estado do workflow (rode /upgrade, capacidade C22).",
-      titleDrift: (w) => `${w.task}: o título difere entre o plano ("${w.plan}") e o estado do workflow ("${w.state}").`,
-      stateOnly: (w) => `${w.task} aparece no estado do workflow mas não no plano.`,
-      noStatus: (n) => `${n} tarefa(s) sem estado registrado.`,
+      badStatus: (w) => `${w.id}: estado desconhecido "${w.value}".`,
+      badDep: (w) => `${w.id}: depende de ${w.dep}, que não está no arquivo.`,
+      noEvidence: (w) => `${w.id}: marcada como concluída sem evidência.`,
+      badFile: "O arquivo não é um task-status.json válido (schema 1).",
     },
     unitDone: "concluídas", unitOpen: "em aberto",
   },
@@ -51,7 +50,9 @@ const ORDER = ["done", "in-progress", "partial", "blocked", "deferred", "skipped
 const THEMES = ["chalk", "graphite", "workshop"];
 
 const $ = (id) => document.getElementById(id);
-const ui = { data: null, signature: null, filter: "all", query: "", lang: "en", openTask: null };
+const ui = { data: null, signature: null, filter: "all", query: "", lang: "en", openTask: null, base: null, auto: true };
+const DEFAULT_DATA = "../planning/task-status.json";
+const KNOWN = new Set(Object.keys(I18N.en.status));
 
 function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -67,9 +68,9 @@ function h(tag, attrs = {}, ...kids) {
 const t = () => I18N[ui.lang];
 
 function pickLanguage(data) {
-  const declared = (data && data.facts && data.facts.language) || "";
-  if (/portugu|pt-?br/i.test(declared)) return "pt";
-  if (declared) return /english|inglês|ingles|^en/i.test(declared) ? "en" : (navigator.language || "en").startsWith("pt") ? "pt" : "en";
+  const declared = (data && data.project && data.project.language) || "";
+  if (/portugu|pt/i.test(declared)) return "pt";
+  if (declared) return "en";
   return (navigator.language || "en").startsWith("pt") ? "pt" : "en";
 }
 
@@ -154,38 +155,41 @@ function renderPhases(d) {
   box.replaceChildren(...(sections.length ? sections : [h("p", { class: "empty id-well" }, t().noMatch)]));
 }
 
+
+// Validate and enrich the raw JSON; never invents data.
+function normalise(raw) {
+  if (!raw || raw.schema !== 1 || !Array.isArray(raw.tasks)) return null;
+  const ids = new Set(raw.tasks.map((k) => k.id));
+  const warnings = [];
+  const tasks = raw.tasks.filter((k) => k && k.id).map((k) => {
+    let status = k.status;
+    if (!KNOWN.has(status) || status === "unknown") { warnings.push({ kind: "badStatus", id: k.id, value: status }); status = "unknown"; }
+    if (status === "done" && !String(k.evidence || "").trim()) warnings.push({ kind: "noEvidence", id: k.id });
+    (k.dependsOn || []).forEach((dep) => { if (!ids.has(dep)) warnings.push({ kind: "badDep", id: k.id, dep }); });
+    return { ...k, status, evidence: k.evidence || "", dependsOn: k.dependsOn || [], phase: k.phase || "" };
+  });
+  const counts = {};
+  tasks.forEach((k) => { counts[k.status] = (counts[k.status] || 0) + 1; });
+  return { project: raw.project || {}, updated: raw.updated, tasks, counts, warnings };
+}
+
 function renderFacts(d) {
-  const f = d.facts, rows = [["step", "step"], ["activity", "activity"], ["next_action", "next"], ["recommended", "recommended"], ["last_action", "lastAction"], ["scope", "scope"], ["autopilot", "autopilot"], ["testing", "testing"], ["code_review", "review"], ["baseline", "baseline"], ["updated", "updated"]];
-  const nodes = rows.filter(([k]) => f[k]).map(([k, label]) => h("div", {}, h("dt", {}, t()[label]), h("dd", {}, f[k])));
-  $("facts").replaceChildren(...(nodes.length ? nodes : [h("p", { class: "id-metadata" }, t().noState)]));
+  const p = d.project, rows = [["currentStep", "step"], ["nextAction", "next"], ["autopilot", "autopilot"]];
+  const nodes = rows.filter(([k]) => p[k]).map(([k, label]) => h("div", {}, h("dt", {}, t()[label]), h("dd", {}, p[k])));
+  if (d.updated) nodes.push(h("div", {}, h("dt", {}, t().updated), h("dd", {}, d.updated)));
+  if (!ui.auto) nodes.push(h("p", { class: "id-metadata" }, t().fromFile));
+  $("facts").replaceChildren(...nodes);
 }
 
 function renderWarnings(d) {
-  const msgs = [];
-  const drift = d.warnings.filter((w) => w.kind === "title-drift");
-  d.warnings.forEach((w) => {
-    if (w.kind === "no-status-table") msgs.push(t().w.noTable);
-    else if (w.kind === "state-only") msgs.push(t().w.stateOnly(w));
-  });
-  drift.forEach((w) => msgs.push(t().w.titleDrift(w)));
-  const noStatus = d.tasks.filter((k) => k.status === "unknown").length;
-  if (noStatus && noStatus < d.tasks.length) msgs.push(t().w.noStatus(noStatus));
+  const msgs = d.warnings.map((w) => t().w[w.kind](w));
   $("warn-box").hidden = !msgs.length;
   $("warns").replaceChildren(...msgs.map((m) => h("li", {}, m)));
 }
 
-function renderPulse(d) {
-  const p = d.pulse;
-  $("pulse").replaceChildren(...["adr", "reviews", "autodecisions", "revisionRounds"].map((k) => h("div", {}, h("dt", {}, t().pulse[k]), h("dd", {}, p[k] ?? 0))));
-}
-
-function renderArtifacts(d) {
-  const a = d.artifacts;
-  $("art-box").hidden = !a;
-  if (!a) return;
-  const col = (re) => a.header.findIndex((x) => re.test(x));
-  const iStatus = col(/status|estado/i), iRev = col(/revision|revisão|revisao/i);
-  $("arts").replaceChildren(...a.rows.map((r) => h("li", {}, h("span", {}, r[0]), h("span", { class: "id-metadata" }, [iRev > 0 ? `r${r[iRev]}` : "", iStatus > 0 ? r[iStatus].split(/[\s;,(]/)[0] : ""].filter(Boolean).join(" · ")))));
+function renderDocs() {
+  const link = (label, rel) => h("li", {}, ui.base ? h("a", { href: new URL(rel, ui.base).href }, label) : label);
+  $("doclinks").replaceChildren(link(t().docIndex, "../README.md"), link(t().planIndex, "README.md"));
 }
 
 function openDetail(id) {
@@ -195,11 +199,15 @@ function openDetail(id) {
   $("d-meta").textContent = `${k.id} · ${k.phase || "—"}`;
   $("d-title").textContent = k.title || k.id;
   $("d-status").className = `badge badge--${k.status}`;
-  $("d-status").replaceChildren(`${GLYPH[k.status]} ${statusLabel(k.status)}`, ` · ${t().statusFrom} ${t().srcNames[k.statusSource]}`);
+  $("d-status").replaceChildren(`${GLYPH[k.status]} ${statusLabel(k.status)}`, k.updated ? ` · ${k.updated}` : "");
   $("d-evidence-box").hidden = !k.evidence;
   $("d-evidence").textContent = k.evidence;
-  const rows = Object.entries(t().fields).filter(([key]) => k.fields[key]).map(([key, label]) => h("div", {}, h("dt", {}, label), h("dd", {}, k.fields[key])));
-  rows.push(h("div", {}, h("dt", {}, t().file), h("dd", {}, h("code", {}, k.file))));
+  const rows = [];
+  if (k.dependsOn.length) rows.push(h("div", {}, h("dt", {}, t().dependsOn), h("dd", {}, k.dependsOn.join(", "))));
+  if (k.plan) {
+    const href = ui.base ? new URL(k.plan, ui.base).href : null;
+    rows.push(h("div", {}, h("dt", {}, t().plan), h("dd", {}, href ? h("a", { href }, h("code", {}, k.plan)) : h("code", {}, k.plan))));
+  }
   $("d-fields").replaceChildren(...rows);
   if (!$("detail").open) $("detail").showModal();
 }
@@ -208,29 +216,59 @@ function render(d) {
   ui.data = d;
   ui.lang = pickLanguage(d);
   applyStaticText();
-  $("project").textContent = d.project.name;
-  $("folder").textContent = d.project.state || d.project.folder;
-  document.title = `${d.project.name} · portal`;
-  renderGauge(d); renderFilters(d); renderPhases(d); renderFacts(d); renderWarnings(d); renderPulse(d); renderArtifacts(d);
+  $("loader").hidden = true;
+  const name = d.project.name || "Product workflow";
+  $("project").textContent = name;
+  $("folder").textContent = "task-status.json";
+  document.title = `${name} · portal`;
+  renderGauge(d); renderFilters(d); renderPhases(d); renderFacts(d); renderWarnings(d); renderDocs();
   if ($("detail").open && ui.openTask) openDetail(ui.openTask);
 }
 
-function setLive(ok) {
+function setLive(state) {
   const el = $("live");
-  el.dataset.state = ok ? "live" : "stale";
-  el.textContent = ok ? t().live : t().stale;
+  el.dataset.state = state ? "live" : "stale";
+  el.textContent = state ? t().live : t().stale;
+  el.hidden = !ui.auto && state;
 }
 
+function showLoader(url) {
+  ui.lang = pickLanguage(null);
+  applyStaticText();
+  $("loader-why").textContent = t().loadWhy;
+  $("loader-path").textContent = url;
+  $("loader").hidden = false;
+}
+
+function accept(text, base) {
+  let raw;
+  try { raw = JSON.parse(text); } catch (_) { raw = null; }
+  const d = normalise(raw);
+  if (!d) { alert_(t().w.badFile); return false; }
+  ui.base = base;
+  render(d);
+  return true;
+}
+function alert_(msg) { $("loader-why").textContent = msg; $("loader").hidden = false; }
+
 async function poll() {
+  if (!ui.auto) return;
+  const url = new URLSearchParams(location.search).get("data") || DEFAULT_DATA;
   try {
-    const res = await fetch("/api/state", { cache: "no-store" });
-    const d = await res.json();
-    if (!res.ok || d.error) throw new Error(d.error || res.status);
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    const text = await res.text();
     setLive(true);
-    if (d.signature !== ui.signature) { ui.signature = d.signature; render(d); }
+    if (text !== ui.signature) { ui.signature = text; if (!accept(text, new URL(url, location.href))) setLive(false); }
   } catch (_) {
+    if (!ui.data) showLoader(url);
     setLive(false);
   }
+}
+
+function useFile(file) {
+  if (!file) return;
+  file.text().then((text) => { ui.auto = false; ui.signature = null; accept(text, null); setLive(true); });
 }
 
 document.body.dataset.theme = loadTheme();
@@ -239,5 +277,10 @@ $("q").addEventListener("input", (e) => { ui.query = e.target.value; if (ui.data
 $("d-close").addEventListener("click", () => $("detail").close());
 $("detail").addEventListener("close", () => { ui.openTask = null; });
 $("detail").addEventListener("click", (e) => { if (e.target === $("detail")) $("detail").close(); });
+$("file").addEventListener("change", (e) => useFile(e.target.files[0]));
+const drop = $("drop");
+["dragenter", "dragover"].forEach((n) => drop.addEventListener(n, (e) => { e.preventDefault(); drop.dataset.over = "true"; }));
+["dragleave", "drop"].forEach((n) => drop.addEventListener(n, (e) => { e.preventDefault(); drop.dataset.over = "false"; }));
+drop.addEventListener("drop", (e) => useFile(e.dataTransfer.files[0]));
 poll();
 setInterval(poll, 4000);

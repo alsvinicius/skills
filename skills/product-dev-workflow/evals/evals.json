@@ -633,26 +633,62 @@
     {
       "id": 51,
       "prompt": "/portal The project has a plan with TASK-001 to TASK-012 split across two files under docs/planning/, and a workflow state that records progress only in prose (\"TASK-001 to TASK-007 done\"). Set up the portal.",
-      "expected_output": "Installs the portal files, adds the task status table without guessing, and reports tasks lacking status.",
+      "expected_output": "Creates task-status.json without guessing, installs the static portal, and reports tasks lacking evidence for a status.",
       "files": [],
       "assertions": [
-        "Copies the bundled portal files to docs/portal/ (or the project's documentation root) and does not touch project-gallery.json, a Makefile, or CI.",
-        "Adds a Task status table to workflow state with one row per plan task, using a status only where the project's evidence states it, and never infers statuses from prose ranges without marking them for confirmation.",
-        "Records the portal in the project indexes table of workflow state and links docs/portal/README.md from docs/README.md.",
-        "Verifies the install with `python3 docs/portal/server.py --json` and does not leave a server running unasked.",
-        "Tells the user the run command and which tasks still have no status."
+        "Creates docs/planning/task-status.json (schema 1) with one entry per plan task in plan order, using a status other than todo only where the project's evidence states it, and flags uncertain ones for confirmation instead of inferring them from prose ranges.",
+        "Copies the static portal files (index.html, portal.css, portal.js and the two instrument CSS files, README.md) to docs/portal/ and does not create a server script, nor touch project-gallery.json, a Makefile, or CI.",
+        "Records the JSON and the portal in the project indexes table of workflow state, lists docs/portal/README.md in docs/README.md and task-status.json in the docs/planning index.",
+        "Validates the JSON with the check script and does not start a server unasked.",
+        "Tells the user both ways to open the page: a static server over docs/, or the file chooser when opened from disk."
       ]
     },
     {
       "id": 52,
-      "prompt": "/upgrade The project is on an older version and has an implementation plan with 9 tasks, but no docs/portal/ and no task status table. Autopilot is off.",
-      "expected_output": "Applies C22 additively: portal files in the safe group, uncertain task statuses as questions.",
+      "prompt": "/upgrade The project is on an older version and has an implementation plan with 9 tasks, a Python docs/portal/server.py, and a Task status table in workflow state. Autopilot is off.",
+      "expected_output": "Applies C23 additively: JSON built from the table, static portal refreshed by diff, uncertain statuses as questions.",
       "files": [],
       "assertions": [
-        "Detects C22 as missing, puts the portal files in the safe group, and asks only about task statuses the project's evidence does not state.",
-        "Creates docs/portal/ from the skill's bundled files only, never overwriting existing local edits when the folder already exists, and refreshes by diff only.",
-        "Builds the Task status table without deleting existing progress text, and without inventing statuses the evidence does not support.",
-        "Records C22 in the Capabilities applied table and, if the user declines, records it as declined so it is not offered again."
+        "Detects C23 as missing and builds task-status.json from the existing table, keeping every status the table states and never inventing one.",
+        "Replaces the table in workflow state by a link and summary line, preserving the old rows in the revision entry.",
+        "Refreshes the portal files by diff without overwriting local edits, and does not delete a user-modified server.py; it tells the user it is no longer used.",
+        "Records C22 as superseded in part and C23 in the Capabilities applied table."
+      ]
+    },
+    {
+      "id": 53,
+      "prompt": "/disclosure-review The project has 60 artifact files across docs/product, docs/adr, docs/planning and docs/reviews; only docs/adr has a README.md, and it lists 8 of 23 ADRs. Agents keep opening the whole implementation plan to find one task.",
+      "expected_output": "Runs the check script, creates the missing indexes with real summaries, adds headers, walks the ladder with three questions, and reports.",
+      "files": [],
+      "assertions": [
+        "Runs the bundled check script first and uses its findings as the starting list.",
+        "Creates a README.md index at the root of each artifact folder from the folder index template, listing every file with a summary of at most 140 characters drawn from the file, and a Read when hint; completes the ADR index.",
+        "Adds Summary and Read when header lines to files that lack them without rewriting their content, marking inferred summaries needs-review.",
+        "Walks the reading ladder for three real questions from the plan and records which file opens an index line would have avoided.",
+        "Proposes splits for files over the project's size limit instead of splitting them without approval, and keeps IDs stable.",
+        "Records the result in workflow state, adds a revision entry only where artifact content changed, and reports counts and the next action."
+      ]
+    },
+    {
+      "id": 54,
+      "prompt": "/execute Phase 2 is finished. TASK-014 was split into two files and TASK-016 was retired.",
+      "expected_output": "Updates indexes, headers and task-status.json in the same step as the change.",
+      "files": [],
+      "assertions": [
+        "Updates the folder index lines for the split files, leaving the overview file with lines that point to the parts, and keeps the retired file listed as retired with a pointer.",
+        "Updates task-status.json for the retired task with a reason in evidence and keeps the plan path anchors valid.",
+        "Runs the check script and the disclosure review at the end of the phase and reports the real result."
+      ]
+    },
+    {
+      "id": 55,
+      "prompt": "Implement TASK-021 in a project that has 120 artifact files.",
+      "expected_output": "Reads progressively: task status JSON, the task section, and only linked sources.",
+      "files": [],
+      "assertions": [
+        "Starts from AGENTS.md, docs/README.md or task-status.json instead of opening the whole plan, and reads only the TASK-021 section plus the sources it links.",
+        "Opens a source file only after its folder index line shows it is relevant, and reads a section by ID rather than the whole file when the section suffices.",
+        "On finding an index line missing or too vague, fixes it in the same step."
       ]
     }
   ]

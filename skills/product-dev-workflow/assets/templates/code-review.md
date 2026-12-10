@@ -1,5 +1,7 @@
 # CRV-0001 — [Task or scope] review
 
+- Summary: [scope reviewed and the verdict, with the severity count]
+- Read when: [when this change or task is revisited]
 - Date: [date]
 - Level: [task / phase / release / ad hoc]
 - Scope: [TASK IDs, branch or diff range, paths]

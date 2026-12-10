@@ -1,5 +1,7 @@
 # [Product] — Enforcement checks
 
+- Summary: the checks (CHK rows), the single entry point, hooks and CI
+- Read when: adding, running or debugging a check
 - Status: draft
 - Revision: 1
 - Revision history: [link to the entry in docs/revisions/vN/tech.md]

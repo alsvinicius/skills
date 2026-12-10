@@ -1,5 +1,7 @@
 # AUTO-0001 — [Decision title]
 
+- Summary: [the decision taken without asking, and its status]
+- Read when: [when work touches the affected IDs]
 - Date: [date]
 - Made while: autopilot on (since [date])
 - Step / task: [workflow step and TASK ID]

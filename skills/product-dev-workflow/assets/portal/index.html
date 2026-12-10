@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Product workflow portal</title>
-  <link rel="stylesheet" href="/instrument-tokens.css">
-  <link rel="stylesheet" href="/instrument-components.css">
-  <link rel="stylesheet" href="/portal.css">
+  <link rel="stylesheet" href="instrument-tokens.css">
+  <link rel="stylesheet" href="instrument-components.css">
+  <link rel="stylesheet" href="portal.css">
 </head>
 <body class="instrument-design" data-theme="chalk">
   <a class="skip" href="#tasks" data-i18n="skip">Skip to tasks</a>
@@ -21,6 +21,17 @@
         <span class="id-metadata live" id="live" role="status">…</span>
       </div>
     </header>
+
+    <section class="id-module loader" id="loader" hidden aria-labelledby="loader-title">
+      <h2 id="loader-title" data-i18n="loadTitle">Open the task status file</h2>
+      <p id="loader-why"></p>
+      <p><code id="loader-path"></code></p>
+      <label class="drop" id="drop">
+        <span data-i18n="loadDrop">Choose or drop task-status.json here</span>
+        <input class="id-field" type="file" id="file" accept="application/json,.json">
+      </label>
+      <p class="id-metadata" data-i18n="loadServe">Or serve the docs folder with any static server and open /portal/.</p>
+    </section>
 
     <section class="gauge id-readout" aria-labelledby="gauge-title">
       <div class="gauge__count">
@@ -56,13 +67,9 @@
           <h2 id="warn-title" data-i18n="attention">Needs attention</h2>
           <ul class="warns" id="warns"></ul>
         </section>
-        <section class="id-module" aria-labelledby="pulse-title">
-          <h2 id="pulse-title" data-i18n="records">Records</h2>
-          <dl class="pulse" id="pulse"></dl>
-        </section>
-        <section class="id-module" id="art-box" aria-labelledby="art-title" hidden>
-          <h2 id="art-title" data-i18n="artifacts">Artifacts</h2>
-          <ul class="arts" id="arts"></ul>
+        <section class="id-module" aria-labelledby="docs-title">
+          <h2 id="docs-title" data-i18n="docs">Documentation</h2>
+          <ul class="doclinks" id="doclinks"></ul>
         </section>
       </aside>
     </div>
@@ -86,6 +93,6 @@
     </article>
   </dialog>
 
-  <script src="/portal.js"></script>
+  <script src="portal.js"></script>
 </body>
 </html>
